@@ -1,0 +1,224 @@
+<div class="weather-container">
+  <div class="weather-panels">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <div class="search-section">
+        <h3>Add Location</h3>
+        <div class="search-box">
+          <input
+            type="text"
+            [(ngModel)]="cityInput"
+            (keyup.enter)="addLocation()"
+            placeholder="Enter city name..."
+            class="city-input"
+            [disabled]="loading()"
+          />
+          <button
+            class="btn-add"
+            (click)="addLocation()"
+            [disabled]="!cityInput.trim() || loading()"
+            title="Add location"
+          >
+            <span class="icon">+</span>
+          </button>
+        </div>
+        @if (error()) {
+        <div class="error-message">{{ error() }}</div>
+        }
+      </div>
+
+      <div class="locations-section">
+        <div class="section-header">
+          <h3>Recent Locations</h3>
+          <button
+            class="btn-clear"
+            (click)="clearAll()"
+            [disabled]="locations().length === 0"
+          >
+            Clear
+          </button>
+        </div>
+
+        @if (locations().length === 0) {
+        <div class="empty-locations">
+          <div class="empty-icon">🌍</div>
+          <p>No locations added yet</p>
+        </div>
+        } @else {
+        <div class="locations-list">
+          @for (locationData of locations(); track locationData.location.id) {
+          <div
+            class="location-item"
+            [class.selected]="
+                  selectedLocation()?.location?.id === locationData.location.id
+                "
+            (click)="selectLocation(locationData)"
+          >
+            <div class="location-info">
+              <div class="location-main">
+                <img
+                  [src]="iconUrl(locationData.location.weather[0].icon)"
+                  [alt]="locationData.location.weather[0].description"
+                  class="weather-icon-small"
+                />
+                <div class="location-details">
+                  <h4>
+                    {{ locationData.location.name }}, {{
+                    locationData.location.sys.country }}
+                  </h4>
+                  <p class="weather-desc">
+                    {{ locationData.location.weather[0].description }}
+                  </p>
+                </div>
+              </div>
+              <div class="temperature">
+                {{ locationData.location.main.temp | number: "1.0-0" }}°C
+              </div>
+            </div>
+            <div class="location-actions">
+              <button
+                class="btn-icon"
+                (click)="refreshLocation($event, locationData.location.name)"
+                title="Refresh"
+              >
+                🔄
+              </button>
+              <button
+                class="btn-icon btn-delete"
+                (click)="removeLocation($event, locationData.location.name)"
+                title="Remove"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+          }
+        </div>
+        }
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      @if (selectedLocation()) {
+      <div class="forecast-section">
+        <div class="forecast-header">
+          <div>
+            <h2>
+              {{ selectedLocation()!.location.name }}, {{
+              selectedLocation()!.location.sys.country }}
+            </h2>
+            <p class="current-date">{{ today }}</p>
+          </div>
+          <button
+            class="btn-refresh"
+            (click)="refreshForecast()"
+            [disabled]="loading()"
+          >
+            <span class="icon">🔄</span>
+            Refresh
+          </button>
+        </div>
+
+        <div class="current-weather">
+          <div class="current-weather-main">
+            <img
+              [src]="
+                  iconUrl(selectedLocation()!.location.weather[0].icon)
+                "
+              [alt]="selectedLocation()!.location.weather[0].description"
+              class="weather-icon-large"
+            />
+            <div class="current-temp">
+              {{ selectedLocation()!.location.main.temp | number: "1.0-0" }}°C
+            </div>
+          </div>
+          <div class="current-weather-details">
+            <p class="weather-condition">
+              {{ selectedLocation()!.location.weather[0].main }}
+            </p>
+            <p class="weather-description">
+              {{ selectedLocation()!.location.weather[0].description }}
+            </p>
+          </div>
+        </div>
+
+        <div class="weather-stats">
+          <div class="stat-item">
+            <span class="stat-icon">🌡️</span>
+            <div class="stat-info">
+              <span class="stat-label">Feels Like</span>
+              <span class="stat-value"
+                >{{ selectedLocation()!.location.main.feels_like | number:
+                "1.0-0" }}°C</span
+              >
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">💧</span>
+            <div class="stat-info">
+              <span class="stat-label">Humidity</span>
+              <span class="stat-value"
+                >{{ selectedLocation()!.location.main.humidity }}%</span
+              >
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">💨</span>
+            <div class="stat-info">
+              <span class="stat-label">Wind Speed</span>
+              <span class="stat-value"
+                >{{ selectedLocation()!.location.wind.speed }} m/s</span
+              >
+            </div>
+          </div>
+          <div class="stat-item">
+            <span class="stat-icon">📊</span>
+            <div class="stat-info">
+              <span class="stat-label">Pressure</span>
+              <span class="stat-value"
+                >{{ selectedLocation()!.location.main.pressure }} hPa</span
+              >
+            </div>
+          </div>
+        </div>
+
+        @if (selectedLocation()!.forecast) {
+        <div class="forecast-days">
+          <h3>5-Day Forecast</h3>
+          <div class="forecast-grid">
+            @for (day of selectedLocation()!.forecast!.list; track day.dt) {
+            <div class="forecast-day">
+              <p class="forecast-date">{{ formatDate(day.dt) }}</p>
+              <img
+                [src]="iconUrl(day.weather[0].icon)"
+                [alt]="day.weather[0].description"
+                class="weather-icon-medium"
+              />
+              <p class="forecast-temp">
+                {{ day.main.temp | number: "1.0-0" }}°C
+              </p>
+              <p class="forecast-desc">{{ day.weather[0].description }}</p>
+              <div class="forecast-minmax">
+                <span>↓ {{ day.main.temp_min | number: "1.0-0" }}°</span>
+                <span>↑ {{ day.main.temp_max | number: "1.0-0" }}°</span>
+              </div>
+            </div>
+            }
+          </div>
+        </div>
+        }
+      </div>
+      } @else {
+      <div class="no-selection">
+        <div class="no-selection-icon">☁️</div>
+        <h3>No Location Selected</h3>
+        <p>
+          Select a location from the left panel to view detailed weather
+          information
+        </p>
+      </div>
+      }
+    </div>
+  </div>
+</div>

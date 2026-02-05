@@ -1,0 +1,21 @@
+<header class="header">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <h1>Angular App</h1>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a routerLink="/counter" routerLinkActive="active" class="nav-link">
+          Counter App @if (counterCount() > 0) {
+          <span class="badge">{{ counterCount() }}</span>
+          }
+        </a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/vatavaran" routerLinkActive="active" class="nav-link">
+          Weather APP
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

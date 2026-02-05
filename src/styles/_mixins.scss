@@ -1,0 +1,250 @@
+@use "variables" as *;
+
+// LAYOUT MIXINS
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+// CARD MIXINS
+@mixin card-base {
+  background: $white;
+  border-radius: $radius-2xl;
+  box-shadow: $shadow-lg;
+}
+
+@mixin card-padding-sm {
+  padding: $spacing-xl;
+}
+
+@mixin card-padding-md {
+  padding: $spacing-2xl;
+}
+
+@mixin card-hover {
+  transition: all $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-xl;
+    transform: translateY(-2px);
+  }
+}
+
+// BUTTON MIXINS
+@mixin btn-base {
+  padding: $spacing-md $spacing-xl;
+  border: none;
+  border-radius: $radius-lg;
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  cursor: pointer;
+  transition: all $transition-base;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  box-shadow: $shadow-sm;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin btn-gradient($gradient) {
+  background: $gradient;
+  color: $white;
+}
+
+@mixin btn-icon {
+  padding: 0.4rem 0.6rem;
+  border: none;
+  border-radius: $radius-sm;
+  cursor: pointer;
+  font-size: $font-size-base;
+  transition: all $transition-base;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+// TEXT MIXINS
+@mixin text-gradient($gradient: $primary-gradient) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin text-heading-lg {
+  margin: 0;
+  font-size: $font-size-4xl;
+  color: $text-primary;
+}
+
+@mixin text-heading-md {
+  margin: 0;
+  font-size: $font-size-2xl;
+  color: $text-primary;
+}
+
+@mixin text-heading-sm {
+  margin: 0;
+  font-size: $font-size-xl;
+  color: $text-primary;
+}
+
+// INPUT MIXINS
+@mixin input-base {
+  padding: $spacing-md $spacing-lg;
+  border: 2px solid $border-color;
+  border-radius: $radius-lg;
+  font-size: $font-size-base;
+  transition: all $transition-base;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color-start;
+    box-shadow: 0 0 0 3px $primary-overlay-medium;
+  }
+
+  &:disabled {
+    background: $background-light;
+    cursor: not-allowed;
+  }
+}
+
+// ANIMATION MIXINS
+@mixin fade-in($duration: 0.5s) {
+  animation: fadeIn $duration ease-in;
+}
+
+@mixin slide-in($duration: 0.3s) {
+  animation: slideIn $duration ease;
+}
+
+// Define keyframes
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+// EMPTY STATE MIXIN
+@mixin empty-state {
+  @include flex-column;
+  justify-content: center;
+  align-items: center;
+  padding: $spacing-2xl;
+  text-align: center;
+  color: $text-light;
+
+  .empty-icon {
+    font-size: $font-size-3xl;
+    margin-bottom: $spacing-lg;
+  }
+
+  h3 {
+    margin: 0 0 $spacing-sm 0;
+    color: $text-secondary;
+    font-size: $font-size-2xl;
+  }
+
+  p {
+    margin: 0;
+    color: $text-secondary;
+    font-size: $font-size-base;
+  }
+}
+
+// CONTAINER MIXIN
+@mixin container($max-width: $container-md) {
+  max-width: $max-width;
+  margin: 0 auto;
+  @include fade-in;
+}
+
+// ICON MIXIN
+@mixin icon-size($size: $font-size-xl) {
+  font-size: $size;
+}
+
+// SECTION HEADER MIXIN
+@mixin section-header {
+  @include flex-between;
+  margin-bottom: $spacing-lg;
+
+  h3 {
+    margin: 0;
+    font-size: $font-size-xl;
+    color: $text-primary;
+  }
+}
+
+// BORDER MIXIN
+@mixin border-base {
+  border: 2px solid $border-light;
+  border-radius: $radius-xl;
+}
+
+@mixin border-hover {
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: $primary-color-start;
+    box-shadow: $shadow-primary-hover;
+  }
+}
+
+// OVERLAY MIXIN
+@mixin overlay-gradient {
+  background: linear-gradient(
+    135deg,
+    $primary-overlay-light 0%,
+    rgba(118, 75, 162, 0.05) 100%
+  );
+  border: 2px solid $primary-overlay-medium;
+}

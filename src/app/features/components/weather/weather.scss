@@ -1,0 +1,294 @@
+@use "theme" as *;
+
+.weather-container {
+  @include container($container-lg);
+}
+
+.weather-panels {
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: $spacing-2xl;
+  min-height: calc(100vh - 200px);
+}
+
+// LEFT PANEL
+.left-panel {
+  @include flex-column;
+  gap: $spacing-xl;
+}
+
+.search-section {
+  @include card-base;
+  @include card-padding-sm;
+
+  h3 {
+    @include text-heading-sm;
+    margin-bottom: $spacing-lg;
+  }
+}
+
+.search-box {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.city-input {
+  @include input-base;
+  flex: 1;
+}
+
+.locations-section {
+  @include card-base;
+  @include card-padding-sm;
+  @include flex-column;
+  flex: 1;
+}
+
+.empty-locations {
+  @include empty-state;
+  flex: 1;
+}
+
+.locations-list {
+  @include flex-column;
+  gap: $spacing-md;
+  overflow-y: auto;
+  max-height: 600px;
+}
+
+.location-item {
+  @include border-base;
+  @include border-hover;
+  padding: $spacing-lg;
+  cursor: pointer;
+  @include slide-in;
+
+  &.selected {
+    border-color: $primary-color-start;
+    @include overlay-gradient;
+  }
+}
+
+.location-info {
+  @include flex-between;
+  margin-bottom: $spacing-sm;
+}
+
+.location-main {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  flex: 1;
+}
+
+.location-details {
+  h4 {
+    margin: 0;
+    font-size: $font-size-base;
+    color: $text-primary;
+  }
+}
+
+.weather-desc {
+  margin: $spacing-xs 0 0 0;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  text-transform: capitalize;
+}
+
+.temperature {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  @include text-gradient;
+}
+
+.location-actions {
+  display: flex;
+  gap: $spacing-sm;
+  justify-content: flex-end;
+}
+
+.btn-icon {
+  @include btn-icon;
+  background: $primary-overlay-medium;
+
+  &:hover {
+    background: $primary-overlay-dark;
+  }
+
+  &.btn-delete {
+    background: rgba(255, 107, 107);
+  }
+}
+
+// RIGHT PANEL
+.right-panel {
+  @include card-base;
+  @include card-padding-md;
+  overflow-y: auto;
+}
+
+.no-selection {
+  @include empty-state;
+  height: 100%;
+  padding: $spacing-4xl $spacing-2xl;
+
+  .no-selection-icon {
+    font-size: $font-size-5xl;
+    margin-bottom: $spacing-lg;
+  }
+
+  h3 {
+    margin: 0 0 $spacing-sm 0;
+    color: $text-secondary;
+    font-size: $font-size-2xl;
+  }
+}
+
+.forecast-section {
+  @include fade-in;
+}
+
+.forecast-header {
+  @include flex-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-2xl;
+  padding-bottom: $spacing-xl;
+  border-bottom: 2px solid $border-light;
+
+  h2 {
+    @include text-heading-lg;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+.current-date {
+  margin: 0;
+  color: $text-secondary;
+  font-size: $font-size-base;
+}
+
+.current-weather {
+  text-align: center;
+  margin-bottom: $spacing-2xl;
+}
+
+.current-weather-main {
+  @include flex-center;
+  gap: $spacing-lg;
+  margin-bottom: $spacing-lg;
+}
+
+.current-temp {
+  font-size: $font-size-5xl;
+  font-weight: $font-weight-bold;
+  @include text-gradient;
+}
+
+.weather-condition {
+  margin: 0 0 $spacing-xs 0;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+}
+
+.weather-description {
+  margin: 0;
+  font-size: $font-size-lg;
+  color: $text-secondary;
+  text-transform: capitalize;
+}
+
+.weather-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-2xl;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-lg;
+  padding: $spacing-lg;
+  @include overlay-gradient;
+  border-radius: $radius-xl;
+}
+
+.stat-icon {
+  @include icon-size($font-size-4xl);
+}
+
+.stat-info {
+  @include flex-column;
+}
+
+.stat-label {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  margin-bottom: $spacing-xs;
+}
+
+.stat-value {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  color: $text-primary;
+}
+
+.forecast-days {
+  margin-top: $spacing-2xl;
+  padding-top: $spacing-2xl;
+  border-top: 2px solid $border-light;
+
+  h3 {
+    @include text-heading-md;
+    margin-bottom: $spacing-xl;
+  }
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: $spacing-lg;
+}
+
+.forecast-day {
+  padding: $spacing-xl $spacing-lg;
+  @include overlay-gradient;
+  border-radius: $radius-xl;
+  text-align: center;
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-primary-hover;
+  }
+}
+
+.forecast-date {
+  margin: 0 0 $spacing-md 0;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $primary-color-start;
+}
+
+.forecast-temp {
+  margin: $spacing-sm 0;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  color: $text-primary;
+}
+
+.forecast-desc {
+  margin: 0 0 $spacing-md 0;
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  text-transform: capitalize;
+}
+
+.forecast-minmax {
+  @include flex-center;
+  gap: $spacing-lg;
+  font-size: $font-size-md;
+  color: $text-secondary;
+}

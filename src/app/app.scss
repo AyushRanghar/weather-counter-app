@@ -1,0 +1,13 @@
+@use "theme" as *;
+
+.app-container {
+  min-height: 100vh;
+  @include flex-column;
+  background: $primary-gradient;
+}
+
+.main-content {
+  flex: 1;
+  padding: $spacing-2xl;
+  overflow-y: auto;
+}

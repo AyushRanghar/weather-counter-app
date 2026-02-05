@@ -1,0 +1,77 @@
+@use "theme" as *;
+
+.header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: $shadow-lg;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+}
+
+.navbar {
+  max-width: $container-md;
+  margin: 0 auto;
+  padding: $spacing-lg $spacing-2xl;
+  @include flex-between;
+}
+
+.nav-brand {
+  h1 {
+    margin: 0;
+    font-size: $font-size-2xl;
+    @include text-gradient;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.nav-menu {
+  display: flex;
+  gap: $spacing-2xl;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: $text-primary;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-base;
+  padding: $spacing-sm $spacing-lg;
+  border-radius: $radius-md;
+  transition: all $transition-base;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  position: relative;
+
+  &:hover {
+    background: $primary-overlay-medium;
+    color: $primary-color-start;
+  }
+
+  &.active {
+    background: $primary-gradient;
+    color: $white;
+  }
+}
+
+.badge {
+  background: #ff6b6b;
+  color: $white;
+  border-radius: 12px;
+  padding: 0.2rem $spacing-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  min-width: 20px;
+  text-align: center;
+}
+
+.nav-link.active .badge {
+  background: rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,87 @@
+@use "theme" as *;
+
+.counter-container {
+  @include container($container-sm);
+}
+
+.counter-header {
+  @include card-base;
+  @include card-padding-md;
+  margin-bottom: $spacing-2xl;
+
+  h2 {
+    margin: 0 0 $spacing-xl 0;
+    font-size: $font-size-3xl;
+    color: $text-primary;
+    text-align: center;
+  }
+}
+
+.counter-actions {
+  @include flex-center;
+  gap: $spacing-lg;
+  flex-wrap: wrap;
+}
+
+.empty-state {
+  @include card-base;
+  @include empty-state;
+  padding: $spacing-4xl $spacing-2xl;
+}
+
+.counters-list {
+  @include flex-column;
+  gap: $spacing-lg;
+}
+
+.counter-item {
+  @include card-base;
+  @include flex-between;
+  padding: $spacing-xl;
+  @include slide-in;
+  transition: all $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-xl;
+    transform: translateY(-2px);
+  }
+}
+
+.counter-display {
+  @include flex-center;
+  gap: $spacing-lg;
+}
+
+.count-label {
+  font-size: $font-size-base;
+  color: $text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.count-value {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-bold;
+  @include text-gradient;
+  min-width: 60px;
+  text-align: center;
+}
+
+.counter-controls {
+  display: flex;
+  gap: $spacing-sm;
+
+  .btn {
+    padding: 0.6rem $spacing-lg;
+    font-size: $font-size-xl;
+    min-width: 50px;
+    justify-content: center;
+  }
+}
+
+.btn-increment {
+  @include btn-gradient($success-gradient);
+}
+
+.btn-decrement {
+  @include btn-gradient($warning-gradient);
+}

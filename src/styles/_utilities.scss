@@ -1,0 +1,212 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// UTILITY CLASSES
+
+// Layout utilities
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-column {
+  @include flex-column;
+}
+
+// Text utilities
+.text-center {
+  text-align: center;
+}
+
+.text-gradient {
+  @include text-gradient;
+}
+
+.text-primary {
+  color: $text-primary;
+}
+
+.text-secondary {
+  color: $text-secondary;
+}
+
+.text-light {
+  color: $text-light;
+}
+
+// Spacing utilities
+.gap-sm {
+  gap: $spacing-sm;
+}
+.gap-md {
+  gap: $spacing-md;
+}
+.gap-lg {
+  gap: $spacing-lg;
+}
+.gap-xl {
+  gap: $spacing-xl;
+}
+
+// Margin utilities
+.m-0 {
+  margin: 0;
+}
+.mb-sm {
+  margin-bottom: $spacing-sm;
+}
+.mb-md {
+  margin-bottom: $spacing-md;
+}
+.mb-lg {
+  margin-bottom: $spacing-lg;
+}
+.mb-xl {
+  margin-bottom: $spacing-xl;
+}
+.mb-2xl {
+  margin-bottom: $spacing-2xl;
+}
+
+// BUTTON CLASSES
+.btn {
+  @include btn-base;
+
+  .icon {
+    @include icon-size($font-size-xl);
+  }
+}
+
+.btn-primary {
+  @include btn-gradient($primary-gradient);
+}
+
+.btn-danger {
+  @include btn-gradient($danger-gradient);
+}
+
+.btn-success {
+  @include btn-gradient($success-gradient);
+}
+
+.btn-warning {
+  @include btn-gradient($warning-gradient);
+}
+
+.btn-delete {
+  @include btn-gradient($delete-gradient);
+}
+
+.btn-icon {
+  @include btn-icon;
+}
+
+.btn-clear {
+  padding: $spacing-sm $spacing-lg;
+  @include btn-gradient($danger-gradient);
+  font-size: $font-size-md;
+  border-radius: $radius-md;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-danger;
+  }
+}
+
+.btn-refresh {
+  padding: $spacing-md $spacing-xl;
+  @include btn-gradient($success-gradient);
+  font-weight: $font-weight-semibold;
+  border-radius: $radius-lg;
+  @include flex-center;
+  gap: $spacing-sm;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-success;
+  }
+}
+
+.btn-add {
+  padding: $spacing-md 1.25rem;
+  @include btn-gradient($primary-gradient);
+  border-radius: $radius-lg;
+  font-size: $font-size-2xl;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: $shadow-primary;
+  }
+}
+
+// CARD CLASSES
+.card {
+  @include card-base;
+}
+
+.card-padded {
+  @include card-base;
+  @include card-padding-md;
+}
+
+.card-hover {
+  @include card-base;
+  @include card-hover;
+}
+
+// ICON CLASSES
+.icon {
+  @include icon-size;
+}
+
+.icon-sm {
+  @include icon-size($font-size-base);
+}
+
+.icon-lg {
+  @include icon-size($font-size-2xl);
+}
+
+.icon-xl {
+  @include icon-size($font-size-3xl);
+}
+
+.empty-icon {
+  @include icon-size($font-size-4xl);
+  margin-bottom: $spacing-lg;
+}
+
+// SECTION CLASSES
+.section-header {
+  @include section-header;
+}
+
+// ERROR MESSAGE CLASS
+.error-message {
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background: $error-background;
+  color: $error-text;
+  border-radius: $radius-md;
+  font-size: $font-size-md;
+}
+
+// WEATHER ICON CLASSES
+.weather-icon-small {
+  width: 50px;
+  height: 50px;
+}
+
+.weather-icon-medium {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.weather-icon-large {
+  width: 150px;
+  height: 150px;
+}

@@ -1,0 +1,61 @@
+<div class="counter-container">
+  <div class="counter-header">
+    <h2>Increment/Decrement Counter App</h2>
+    <div class="counter-actions">
+      <button class="btn btn-primary" (click)="addCounter()">
+        <span class="icon">➕</span>
+        Add Counter
+      </button>
+      <button
+        class="btn btn-danger"
+        (click)="resetCounters()"
+        [disabled]="counterCount() === 0"
+      >
+        <span class="icon">🔄</span>
+        Reset All
+      </button>
+    </div>
+  </div>
+
+  @if (counterCount() === 0) {
+  <div class="empty-state">
+    <div class="empty-icon">📊</div>
+    <h3>No counters yet</h3>
+    <p>Click "Add Counter" to create your first counter</p>
+  </div>
+  } @else {
+  <div class="counters-list">
+    @for (counter of counters(); track counter.id) {
+    <div class="counter-item">
+      <div class="counter-display">
+        <span class="count-label">Count:</span>
+        <span class="count-value">{{ counter.count }}</span>
+      </div>
+      <div class="counter-controls">
+        <button
+          class="btn btn-increment"
+          (click)="increment(counter.id)"
+          title="Increment"
+        >
+          <span class="icon">+</span>
+        </button>
+        <button
+          class="btn btn-decrement"
+          (click)="decrement(counter.id)"
+          title="Decrement"
+        >
+          <span class="icon">−</span>
+        </button>
+        <button
+          class="btn btn-delete"
+          (click)="deleteCounter(counter.id)"
+          title="Delete"
+        >
+          <span class="icon">🗑️</span>
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+  }
+</div>
